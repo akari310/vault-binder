@@ -1,0 +1,8 @@
+#!/bin/bash
+set -e
+NODE_VERSION=24.22.1
+cd /tmp
+curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.gz" -o node.tar.gz
+mkdir -p "$HOME/.local"
+tar -xzf node.tar.gz -C "$HOME/.local"
+echo "export PATH=\"$HOME/.local/node-v${NODE_VERSION}-linux-x64/bin:\$PATH\"" >> "$HOME/.bashrc"
